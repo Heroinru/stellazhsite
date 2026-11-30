@@ -6,7 +6,7 @@
 <title>Стеллажи под вашу стену за 5 рабочих дней — дуб и латунь | Stella</title>
 <meta name="description" content="Модульные стеллажи и полки под ваш размер. Изготовление 5 рабочих дней, достраиваются полками в любой момент. Пришлите размеры стены, и мы бесплатно пришлём 3D-модель и цену. Доставка по России, монтаж в Москве и МО.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ebe5d9">
+<meta name="theme-color" content="#e0dbd2">
 <script>
 (function () {
   var d = document.documentElement, force = /[?&]play\b/.test(location.search), seen = false, reduce = false;
@@ -18,7 +18,7 @@
 </script>
 <style>
 :root{
-  --wall:#ebe5d9;--paper:#f3efe7;--ink:#1c1a17;--ink2:#4a463f;--mute:#6f685d;
+  --wall:#e0dbd2;--paper:#f3efe7;--ink:#1c1a17;--ink2:#4a463f;--mute:#6f685d;
   --brass:#a47b43;--brass2:#d2ad72;--line:rgba(28,26,23,.14);
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
@@ -34,7 +34,7 @@ button,input{font:inherit;color:inherit}
 .wrap{width:min(1320px,calc(100% - 2 * var(--g)));margin-inline:auto}
 
 /* Шапка */
-.hdr{position:sticky;top:0;z-index:20;background:rgba(235,229,217,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:20;background:rgba(224,219,210,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hdr .wrap{height:var(--hdr);display:flex;align-items:center;gap:32px}
 .logo{font:400 30px/1 var(--serif);letter-spacing:-.04em;text-decoration:none}
 .nav{display:flex;gap:28px;margin-left:auto}
@@ -62,6 +62,7 @@ button,input{font:inherit;color:inherit}
 }
 .stage{grid-area:1/1/-1/-1;position:relative}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease}
+  .stage img{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 92%,transparent);mask-composite:intersect}
 .stage img.on{opacity:1}
  
 .will-play .stage img{opacity:0}
@@ -217,7 +218,9 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   .hero-top{order:1}
   .stage{order:2;aspect-ratio:2118/1672;margin:22px calc(-1 * var(--g)) 0;overflow:hidden}
   .stage img{inset:auto;top:0;right:0;width:151.06%;max-width:none;height:auto;aspect-ratio:16/9}
-  .viz{right:8px;bottom:6px;font-size:10px}
+  .stage img{-webkit-mask-image:none;mask-image:none}
+  .stage{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 90%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 90%,transparent)}
+  .viz{right:8px;bottom:12%;font-size:10px}
   h1{font-size:clamp(40px,11vw,60px)}
   .cap{display:none}
   .playing h1{opacity:1}
