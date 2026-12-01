@@ -83,19 +83,19 @@ h1 em{display:block;color:var(--brass);font-style:italic}
 .more{display:inline-block;margin-top:12px;font-size:15px;text-underline-offset:5px}
 .more:hover{color:var(--brass)}
 .mcap{display:none}
-  @media (min-width:901px){
+@media (min-width:901px){
   .hero{padding-top:0}
   .hero-in{
-    --hh:clamp(480px,min(calc(100vh - var(--hdr) - 70px),56.25vw),1200px);
-    --sw:calc(var(--hh) * 16 / 9);
-    --tl:max(var(--g),calc((100vw - 1320px) / 2),calc(100vw - var(--sw) * .96));
-    --tw:calc(100vw - var(--sw) * .66 - var(--tl));
-    width:100%;max-width:none;aspect-ratio:auto;margin:0;height:var(--hh);overflow:hidden;
+    --hh:clamp(max(520px,36vw),calc(100vh - var(--hdr) - 70px),min(1100px,56vw));
+    --iw:max(calc(var(--hh) * 2.2857),100vw);
+    --tl:max(var(--g),calc((100vw - 1320px) / 2));
+    --tw:min(620px,calc(100vw * .75 - var(--iw) * .3 - var(--tl) - 40px));
+    position:relative;width:100%;max-width:none;aspect-ratio:auto;margin:0;height:var(--hh);overflow:hidden;
     grid-template-columns:var(--tl) var(--tw) 1fr;grid-template-rows:1fr auto auto 1.15fr;
   }
-  .stage{position:absolute;top:0;right:0;bottom:0;left:auto;width:var(--sw)}
-  .stage img{-webkit-mask-image:linear-gradient(to right,transparent,#000 8%),linear-gradient(to bottom,transparent,#000 3%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 8%),linear-gradient(to bottom,transparent,#000 3%,#000 93%,transparent);mask-composite:intersect}
-  h1,.cap{font-size:clamp(36px,calc(var(--tw) * .145),84px)}
+  .stage{position:absolute;inset:0;z-index:0}
+  .stage img{object-fit:cover;object-position:75% 50%;-webkit-mask-image:none;mask-image:none}
+  h1,.cap{font-size:clamp(40px,calc(var(--tw) * .13),88px)}
   .sub{max-width:none}
 }
 .facts{list-style:none;margin:0;padding:22px 0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
@@ -231,8 +231,8 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   .hero{padding-top:28px}
   .hero-in{display:flex;flex-direction:column;width:auto;aspect-ratio:auto;margin-inline:var(--g)}
   .hero-top{order:1}
-  .stage{order:2;aspect-ratio:2118/1672;margin:22px calc(-1 * var(--g)) 0;overflow:hidden}
-  .stage img{inset:auto;top:0;right:0;width:151.06%;max-width:none;height:auto;aspect-ratio:16/9}
+  .stage{order:2;aspect-ratio:4/5;margin:22px calc(-1 * var(--g)) 0;overflow:hidden}
+  .stage img{inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
   .stage img{-webkit-mask-image:none;mask-image:none}
   .stage{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 90%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 90%,transparent)}
   .viz{right:8px;bottom:12%;font-size:10px}
@@ -304,11 +304,14 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 
   <div class="hero-in">
     <div class="stage" id="stage" role="img" aria-label="Модульный стеллаж из дуба на чёрных трубах с латунными фитингами">
-            <img data-src="/img/stage1.webp" alt="" width="3200" height="1800">
-      <img data-src="/img/stage2.webp" alt="" width="3200" height="1800">
-      <img data-src="/img/stage3.webp" alt="" width="3200" height="1800">
-      <img data-src="/img/stage4.webp" alt="" width="3200" height="1800">
-      <img class="on" src="/img/stage5.webp" alt="" width="3200" height="1800" fetchpriority="high">
+             <img data-src="/img/hero-d1.webp" data-m="/img/hero-m1.webp" alt="" width="3200" height="1400">
+      <img data-src="/img/hero-d2.webp" data-m="/img/hero-m2.webp" alt="" width="3200" height="1400">
+      <img data-src="/img/hero-d3.webp" data-m="/img/hero-m3.webp" alt="" width="3200" height="1400">
+      <img data-src="/img/hero-d4.webp" data-m="/img/hero-m4.webp" alt="" width="3200" height="1400">
+      <picture>
+        <source media="(max-width:900px)" srcset="/img/hero-m5.webp" width="1080" height="1350">
+        <img class="on" src="/img/hero-d5.webp" alt="" width="3200" height="1400" fetchpriority="high">
+      </picture>
       <span class="viz">Визуализация</span>
     </div>
 
@@ -623,9 +626,10 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
     root.classList.remove("will-play");
   }
 
+  const MOBILE = matchMedia("(max-width:900px)").matches;
   function load(im) {
     return new Promise((resolve, reject) => {
-      if (im.dataset.src && !im.getAttribute("src")) im.src = im.dataset.src;
+      if (im.dataset.src && !im.getAttribute("src")) im.src = (MOBILE && im.dataset.m) || im.dataset.src;
       if (im.complete && im.naturalWidth) return resolve();
       im.addEventListener("load", resolve, { once: true });
       im.addEventListener("error", reject, { once: true });
