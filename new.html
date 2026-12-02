@@ -134,7 +134,19 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 /* Модели */
 .models{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:var(--paper);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.card .pic{aspect-ratio:4/3;background:#e6dfd1;padding:22px}
+.card .pic{position:relative;aspect-ratio:4/5;background:#e6dfd1;padding:22px}
+.card .pic.photo{padding:0;overflow:hidden}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.card .slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.dots span{width:7px;height:7px;border-radius:50%;background:rgba(28,26,23,.25);transition:background .2s}
+.dots span.on{background:var(--ink)}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:rgba(243,239,231,.92);font-size:20px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
+.arr.prev{left:12px}
+.arr.next{right:12px}
+.card:hover .arr,.arr:focus-visible{opacity:1}
+@media (hover:none){.arr{display:none}}
 .card .pic img{width:100%;height:100%;object-fit:contain}
 .card .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card p{margin:0;color:var(--ink2);font-size:15px}
@@ -390,7 +402,12 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
     </div>
     <div class="models">
       <article class="card">
-        <div class="pic"><img src="/img/model-linea.png" alt="Модель Линия" loading="lazy"></div>
+                <div class="pic photo">
+          <div class="slides">
+            <img src="/img/model-linea-front.webp" alt="Модель Линия, вид спереди" loading="lazy" decoding="async" width="2400" height="3000">
+            <img src="/img/model-linea-right.webp" alt="Модель Линия, вид справа" loading="lazy" decoding="async" width="2400" height="3000">
+          </div>
+        </div>
         <div class="body"><h3>Линия</h3><p>Одна или несколько полок в ряд.</p>
           <a class="pick" href="#request" data-model="Линия">Рассчитать под мою стену →</a></div>
       </article>
@@ -666,7 +683,37 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   /* ---------- Кнопки и выбор модели ---------- */
   const heroCta = document.getElementById("hero-cta");
   heroCta.addEventListener("click", () => goal("cta_sizes"));
-
+  
+  /* ---------- Листание фото в карточках ---------- */
+  document.querySelectorAll(".card .slides").forEach((box) => {
+    const slides = box.querySelectorAll("img");
+    if (slides.length < 2) return;
+    const pic = box.parentElement;
+    const dots = document.createElement("div");
+    dots.className = "dots";
+    slides.forEach(() => dots.appendChild(document.createElement("span")));
+    pic.appendChild(dots);
+    const current = () => Math.round(box.scrollLeft / box.clientWidth);
+    const go = (d) => {
+      const n = (current() + d + slides.length) % slides.length;
+      box.scrollTo({ left: n * box.clientWidth, behavior: "smooth" });
+    };
+    [["prev", "‹", -1, "Предыдущее фото"], ["next", "›", 1, "Следующее фото"]].forEach(([cls, txt, d, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "arr " + cls;
+      b.textContent = txt;
+      b.setAttribute("aria-label", label);
+      b.addEventListener("click", () => go(d));
+      pic.appendChild(b);
+    });
+    const mark = () => {
+      const i = current();
+      dots.querySelectorAll("span").forEach((s, k) => s.classList.toggle("on", k === i));
+    };
+    box.addEventListener("scroll", mark, { passive: true });
+    mark();
+  });
   const modelInput = document.getElementById("f-model");
   const modelNote = document.getElementById("model-note");
   const modelName = document.getElementById("model-name");
