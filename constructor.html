@@ -551,8 +551,8 @@ const Calc = (() => {
   const DEPTHS = {
     200: { wall: 110, support: 0,   hole: 130 },
     300: { wall: 150, support: 0,   hole: 170 },
-    400: { wall: 300, support: 200, hole: 320 }
-    500: { wall: 400, support: 300, hole: 420 }
+    400: { wall: 300, support: 200, hole: 320 },
+    500: { wall: 400, support: 300, hole: 420 },
     600: { wall: 500, support: 400, hole: 520 }
   };
 
@@ -652,7 +652,7 @@ const Calc = (() => {
   const isFloor = S => S.mount === "floor";
   const deep = S => D(S).support > 0;
   const wallZ = S => -D(S).hole;                    // ось стойки от стены = отступ отверстия
-  const supportReach = S => D(S).support - 2 * FG.thread + FG.teeBr + FG.elbArm;
+  const supportReach = S => D(S).support - 2 * FG.thread + FG.teeBr + FG.elbArm;  // ось стойки → центр опорного уголка
   const woodZ = S => wallZ(S) + depthOf(S) / 2;
   const frontZ = S => woodZ(S) + depthOf(S) / 2;
   const holeBack = S => D(S).hole;
