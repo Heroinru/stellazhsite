@@ -551,9 +551,9 @@ const Calc = (() => {
   const DEPTHS = {
     200: { wall: 110, support: 0,   hole: 130 },
     300: { wall: 150, support: 0,   hole: 170 },
-    400: { wall: 300, support: 300, hole: 320 },
-    500: { wall: 400, support: 400, hole: 420 },
-    600: { wall: 500, support: 500, hole: 520 }
+    400: { wall: 300, support: 200, hole: 320 }
+    500: { wall: 400, support: 300, hole: 420 }
+    600: { wall: 500, support: 400, hole: 520 }
   };
 
   const PART = { endPipe: 110 };   // труба от уголка к полке (сверху и снизу стойки)
@@ -563,7 +563,8 @@ const Calc = (() => {
     elbArm: 28.5,  // уголок: от центра до торца (длина 40, Ø23)
     elbR: 11.5,    // уголок: наружный радиус
     cpl: 30,       // муфта: высота
-    tee: 44        // тройник: длина по проходу
+    tee: 44,       // тройник: длина по проходу
+    teeBr: 22.5    // тройник: от центра до торца отвода
   };
   const STD_PIPES = [110, 150, 200, 300, 400, 500];
   const BLUE_PIPES = [150, 200, 300, 400, 500];
@@ -651,7 +652,7 @@ const Calc = (() => {
   const isFloor = S => S.mount === "floor";
   const deep = S => D(S).support > 0;
   const wallZ = S => -D(S).hole;                    // ось стойки от стены = отступ отверстия
-  const supportReach = S => D(S).wall - 100;
+  const supportReach = S => D(S).support - 2 * FG.thread + FG.teeBr + FG.elbArm;
   const woodZ = S => wallZ(S) + depthOf(S) / 2;
   const frontZ = S => woodZ(S) + depthOf(S) / 2;
   const holeBack = S => D(S).hole;
@@ -3202,7 +3203,7 @@ function floorFoot(x, y) {
     }
     // Тройники стоят вертикально: проходом на полу, верхом под щитом (как у настенного)
     const Tt = FD.tee, yc = base + Tt.half;
-    const r = C.supportReach(S);
+    const r = C.supportReach(S) - C.FG.elbArm + Tt.branch;
     const t1 = part("Тройник", x, yc, 0);
     fitTee(t1, ["+y", "-y"], "-z", Tt.branch);
     const t2 = part("Тройник", x, yc, -r);
