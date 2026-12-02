@@ -354,8 +354,8 @@
     <label><input type="radio" name="depth" value="200" checked><span>200</span></label>
     <label><input type="radio" name="depth" value="300"><span>300</span></label>
     <label><input type="radio" name="depth" value="400"><span>400</span></label>
-    <label><input type="radio" name="depth" value="500"><span>500</span></label>
-    <label><input type="radio" name="depth" value="600"><span>600</span></label>
+    <label style="display:none"><input type="radio" name="depth" value="500"><span>500</span></label>
+    <label style="display:none"><input type="radio" name="depth" value="600"><span>600</span></label>
   </div>
 
   <label for="first">Длина первого пролёта, мм</label>
@@ -538,7 +538,8 @@ const Calc = (() => {
     minPipe: 150,   // минимальная длина трубы между полками
     pipeAdj: 0,     // шаг полок = длина трубы; просвет = шаг − толщина щита
     snap: 200,      // притяжение новой опоры к трубе другого яруса (клик)
-    foot: 25,       // высота латунной втулки / тройника
+    foot: 25,       // 200–300: высота муфты-ножки
+    footDeep: 44,   // 400–600: тройник стоит на полу вертикально
     gap: 40,        // минимальный зазор новой опоры до чужой трубы
     markMin: 50     // минимальный размер отметки на стене
   };
@@ -549,7 +550,7 @@ const Calc = (() => {
   // фланец + труба wall (по 15 мм в резьбе с каждой стороны) + уголок.
   const DEPTHS = {
     200: { wall: 110, support: 0,   hole: 130 },
-    300: { wall: 200, support: 0,   hole: 220 },
+    300: { wall: 150, support: 0,   hole: 170 },
     400: { wall: 300, support: 300, hole: 320 },
     500: { wall: 400, support: 400, hole: 420 },
     600: { wall: 500, support: 500, hole: 520 }
@@ -658,7 +659,8 @@ const Calc = (() => {
   const clearH = S => S.pipe - MM.thickness;
   const ov = S => S.overhang;
   const floorLevel = S => S.boards.length ? Math.min(...S.boards.map(b => b.y)) : 0;
-  const floorY = S => floorLevel(S) - MM.thickness / 2 - MM.foot;
+  const footH = S => deep(S) ? MM.footDeep : MM.foot;   // от пола до низа нижнего щита
+  const floorY = S => floorLevel(S) - MM.thickness / 2 - footH(S);
 
   // Центр верхнего уголка над серединой верхнего щита (труба 110 мм).
   // 200–300: муфта 30 над щитом, труба в неё и в уголок по 15 мм.
@@ -758,7 +760,7 @@ const Calc = (() => {
       if (g.x !== x) continue;
       const lv = g.levels, low = lv[0], high = lv[lv.length - 1];
       if (lv.includes(y)) { st = "through"; continue; }
-      const bottom = fl && low === fLevel ? low - MM.thickness / 2 - MM.foot : low - capBot(S) - 15;
+      const bottom = fl && low === fLevel ? low - MM.thickness / 2 - footH(S) : low - capBot(S) - 15;
       const top = high + capTop(S) + 15;
       if (y + 30 < bottom || y - MM.gap > top) continue;
       let ok = false;
@@ -1361,7 +1363,7 @@ const Calc = (() => {
     r10, clamp, fmtNum, fmtDec, money, bkey, uniqSort, pipeOk, minGap,
     newState, snapshot, restore,
     depthOf, isFloor, deep, wallZ, supportReach, woodZ, frontZ, holeBack,
-    stepH, clearH, ov, floorLevel, floorY, capTop, capBot, breakMin, finishText,
+    stepH, clearH, ov, floorLevel, footH, floorY, capTop, capBot, breakMin, finishText,
     byId, columns, isBroken, groupsOf, groupBoards, neighborLimit, neighborBoard,
     blocked, firstSpan, pipeStatus, mergeOk,
     normalize, detach, attachKeys, dodge, divide, extContext, planExtension, setEdge,
@@ -3191,20 +3193,21 @@ if (ROLE === "designer" || ROLE === "owner") objBtn.hidden = false;
 
   // Ножка напольного стеллажа под нижней полкой:
   // 200–300 — муфта, 400–600 — тройники с опорной трубой
-  function floorFoot(x, y) {
-    const bot = y - MM.thickness / 2, base = bot - MM.foot;
+function floorFoot(x, y) {
+    const bot = y - MM.thickness / 2, base = bot - C.footH(S);
     if (!C.deep(S)) {
       const cp = part("Муфта-ножка", x, base, 0);
       fitCoupling(cp, MM.foot);
       return;
     }
-    const Tt = FD.tee, yc = base + Tt.rRim;
+    // Тройники стоят вертикально: проходом на полу, верхом под щитом (как у настенного)
+    const Tt = FD.tee, yc = base + Tt.half;
     const r = C.supportReach(S);
     const t1 = part("Тройник", x, yc, 0);
-    fitTee(t1, ["+z", "-z"], "+y", bot - yc);
+    fitTee(t1, ["+y", "-y"], "-z", Tt.branch);
     const t2 = part("Тройник", x, yc, -r);
-    fitTee(t2, ["+z", "-z"], "+y", bot - yc);
-    const z1 = -(Tt.half - 6), z2 = -r + (Tt.half - 6);
+    fitTee(t2, ["+y", "-y"], "+z", Tt.branch);
+    const z1 = -(Tt.branch - 6), z2 = -r + (Tt.branch - 6);
     if (z1 > z2) add(G.cyl, pipeMat, x, yc, (z1 + z2) / 2, MM.pipeR, z1 - z2, MM.pipeR, Math.PI / 2,
       model, "Труба опорная");
   }
