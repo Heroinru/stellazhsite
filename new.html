@@ -207,6 +207,11 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 .field input{width:100%;height:56px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.06);color:var(--paper);font-size:17px}
 .field input:focus{border-color:var(--brass2);outline:none}
 .field input::placeholder{color:rgba(243,239,231,.35)}
+  .field textarea{width:100%;min-height:110px;padding:14px 16px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.06);color:var(--paper);font:inherit;font-size:17px;resize:vertical}
+.field textarea:focus{border-color:var(--brass2);outline:none}
+.field textarea::placeholder{color:rgba(243,239,231,.35)}
+.field input[type=file]{height:auto;padding:14px 16px;font-size:15px;cursor:pointer}
+.field .hint{margin:8px 0 0;font-size:12px;color:rgba(243,239,231,.5)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .model-note{margin:0;font-size:14px;color:var(--brass2)}
 .model-note button{margin-left:8px;border:0;background:none;color:rgba(243,239,231,.6);cursor:pointer;text-decoration:underline}
@@ -588,18 +593,32 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
       </div>
       <div class="field full">
         <label for="f-phone">Телефон</label>
-        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00">
+      </div>
+      <div class="field full">
+        <label for="f-email">Почта</label>
+        <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="name@mail.ru">
+        <p class="hint">Достаточно телефона или почты. Ответим туда, куда укажете.</p>
       </div>
       <div class="field full">
         <label for="f-name">Имя, по желанию</label>
         <input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="100">
+      </div>
+      <div class="field full">
+        <label for="f-comment">Комментарий, по желанию</label>
+        <textarea id="f-comment" name="comment" maxlength="1500" placeholder="Что будет на полках, где розетки и выключатели, пожелания"></textarea>
+      </div>
+      <div class="field full">
+        <label for="f-files">Фото стены или эскиз, по желанию</label>
+        <input id="f-files" name="files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,.heic,.heif">
+        <p class="hint">До 3 файлов, каждый до 10 МБ: фото или PDF.</p>
       </div>
       <p class="model-note full" id="model-note" hidden>Модель: <span id="model-name"></span><button type="button" id="model-clear">убрать</button></p>
       <input type="hidden" name="model" id="f-model">
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-brass full" type="submit" id="request-submit">Получить 3D-модель и цену →</button>
       <p class="status full" id="request-status" role="status" aria-live="polite"></p>
-      <p class="note full">Фото стены поможет, но не обязательно. Его можно прислать в <a href="https://t.me/heroinru" target="_blank" rel="noopener">Telegram</a>.</p>
+     <p class="note full">Не получается прикрепить файл? Пришлите его в <a href="https://t.me/heroinru" target="_blank" rel="noopener">Telegram</a>.</p>
     </form>
   </div>
 </section>
@@ -769,32 +788,62 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 
   /* ---------- Отправка заявки ---------- */
   const form = document.getElementById("request-form");
-  const phone = document.getElementById("f-phone");
+ const phone = document.getElementById("f-phone");
+  const email = document.getElementById("f-email");
+  const filesInput = document.getElementById("f-files");
   const submit = document.getElementById("request-submit");
   const status = document.getElementById("request-status");
   const SUBMIT_TEXT = submit.textContent;
+  const FILE_TYPES = /\.(jpe?g|png|webp|heic|heif|pdf)$/i;
   let sending = false;
 
-  phone.addEventListener("input", () => phone.setCustomValidity(""));
+  const clearContact = () => { phone.setCustomValidity(""); email.setCustomValidity(""); };
+  phone.addEventListener("input", clearContact);
+  email.addEventListener("input", clearContact);
+  filesInput.addEventListener("change", () => filesInput.setCustomValidity(""));
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending) return;
 
-    const digits = phone.value.replace(/\D/g, "");
-    phone.setCustomValidity(digits.length >= 10 && digits.length <= 15 ? "" : "Укажите телефон, от 10 до 15 цифр.");
+    const phoneVal = phone.value.trim();
+    const emailVal = email.value.trim();
+    const digits = phoneVal.replace(/\D/g, "");
+    clearContact();
+    if (!phoneVal && !emailVal) {
+      phone.setCustomValidity("Укажите телефон или почту.");
+    } else if (phoneVal && (digits.length < 10 || digits.length > 15)) {
+      phone.setCustomValidity("Укажите телефон, от 10 до 15 цифр.");
+    }
+
+    const files = Array.from(filesInput.files || []);
+    let fileError = "";
+    if (files.length > 3) fileError = "Можно прикрепить не больше 3 файлов.";
+    else if (files.some((f) => f.size > 10 * 1024 * 1024)) fileError = "Каждый файл должен быть не больше 10 МБ.";
+    else if (files.some((f) => !FILE_TYPES.test(f.name))) fileError = "Подходят фото (JPG, PNG, WebP, HEIC) и PDF.";
+    filesInput.setCustomValidity(fileError);
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
     const model = String(data.get("model") || "");
+    const userComment = String(data.get("comment") || "").trim();
     const comment = "Новая главная. Ширина стены: " + data.get("width") + " см, высота: " + data.get("height") + " см." +
-      (model ? " Модель: " + model + "." : "");
+      (model ? " Модель: " + model + "." : "") +
+      (userComment ? "\nКомментарий клиента: " + userComment : "");
+
+    const body = new FormData();
+    body.append("name", String(data.get("name") || "").trim());
+    body.append("phone", phoneVal);
+    body.append("email", emailVal);
+    body.append("comment", comment);
+    body.append("website", String(data.get("website") || ""));
+    files.forEach((f) => body.append("files", f, f.name));
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), files.length ? 90000 : 15000);
     sending = true;
     submit.disabled = true;
-    submit.textContent = "Отправляем…";
+    submit.textContent = files.length ? "Загружаем файлы…" : "Отправляем…";
     status.className = "status full";
     status.textContent = "";
 
@@ -802,14 +851,8 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
       const response = await fetch("/api/leads", {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
         signal: controller.signal,
-        body: JSON.stringify({
-          name: String(data.get("name") || "").trim(),
-          phone: String(data.get("phone")).trim(),
-          comment: comment,
-          website: String(data.get("website") || "")
-        })
+        body: body
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || !result || result.ok !== true) throw new Error("fail");
