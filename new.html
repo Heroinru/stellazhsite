@@ -296,6 +296,54 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 }
 </style>
 </head>
+
+  <script>
+(function () {
+  var inp = document.querySelector('input[type="file"][name="files"]') ||
+            document.querySelector('input[type="file"]');
+  if (!inp || !window.DataTransfer) return;
+  inp.multiple = true;
+
+  var MAX = 3, MAX_SIZE = 10 * 1024 * 1024, kept = [];
+  var list = document.createElement('div');
+  list.className = 'lead-files';
+  inp.insertAdjacentElement('afterend', list);
+
+  function sync() {
+    var dt = new DataTransfer();
+    kept.forEach(function (f) { dt.items.add(f); });
+    inp.files = dt.files;
+    list.innerHTML = '';
+    kept.forEach(function (f, i) {
+      var row = document.createElement('div');
+      row.textContent = f.name + ' (' + Math.round(f.size / 1024) + ' КБ) ';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '×';
+      b.onclick = function () { kept.splice(i, 1); sync(); };
+      row.appendChild(b);
+      list.appendChild(row);
+    });
+  }
+
+  inp.addEventListener('change', function () {
+    Array.prototype.forEach.call(inp.files, function (f) {
+      if (kept.length >= MAX) { alert('Можно прикрепить не более ' + MAX + ' файлов'); return; }
+      if (f.size > MAX_SIZE) { alert(f.name + ': больше 10 МБ'); return; }
+      var dup = kept.some(function (k) {
+        return k.name === f.name && k.size === f.size && k.lastModified === f.lastModified;
+      });
+      if (!dup) kept.push(f);
+    });
+    sync();
+  });
+
+  if (inp.form) inp.form.addEventListener('reset', function () {
+    kept = [];
+    setTimeout(sync);
+  });
+})();
+</script>
 <body>
 
 <header class="hdr">
