@@ -269,8 +269,10 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   .sec{padding:72px 0}
   .sec-head{display:block;margin-bottom:32px}
   .sec-head>p{margin-top:16px;font-size:16px}
-  .steps,.mat,.dlv,.faq-grid,.req-grid{grid-template-columns:1fr}
-  .steps{gap:16px}
+    .mat,.dlv,.faq-grid,.req-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--g));padding:0 var(--g) 8px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{scroll-snap-align:center}
   .dlv{gap:28px}
   .faq-grid,.req-grid{gap:36px}
   .step{padding:28px 24px 30px}
