@@ -75,7 +75,6 @@ h1,.cap{margin:0;font:400 clamp(36px,3.9vw,76px)/1.03 var(--serif);letter-spacin
 h1{transition:opacity .6s ease}
 h1 em{display:block;color:var(--brass);font-style:italic}
 .cap{opacity:0;transition:opacity .3s ease}
-.playing h1{opacity:0}
 .playing .cap{opacity:1}
 .cap.swap,.mcap.swap{opacity:0}
 .sub{margin:22px 0 0;max-width:24em;font-size:clamp(16px,1.25vw,19px);color:var(--ink2)}
@@ -113,6 +112,10 @@ h1 em{display:block;color:var(--brass);font-style:italic}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 
 /* Секции */
+  .hero-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.tg{font-size:15px;color:var(--ink2);text-underline-offset:5px}
+.tg:hover{color:var(--brass)}
+.sub-m{display:none}
 .sec{padding:110px 0}
 .eyebrow{margin:0 0 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
 .h2{margin:0;font:400 clamp(34px,3.6vw,56px)/1.05 var(--serif);letter-spacing:-.035em}
@@ -259,12 +262,19 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   .sub{margin-top:14px;font-size:16px}
   .mcap{display:block;order:3;margin:14px 0 0;min-height:1.25em;text-align:center;font:400 22px/1.25 var(--serif);color:var(--ink2);transition:opacity .25s}
   .hero-bot{order:4;padding-top:16px}
-  .hero-bot .btn{display:none}
+  .hero-bot .btn{width:100%}
   .promise{max-width:none;text-align:center}
   .more{display:block;text-align:center}
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:22px 0;margin-top:26px;font-size:13px}
   .facts li{padding:0}
   .facts li+li{border:0}
+  .facts li:last-child{grid-column:1/-1}
+  .sub-d{display:none}
+  .sub-m{display:inline}
+  .hero-bot{display:flex;flex-direction:column}
+  .hero-cta{display:contents}
+  .promise{order:1}
+  .tg{order:2;margin-top:12px;text-align:center}
 
   .sec{padding:72px 0}
   .sec-head{display:block;margin-bottom:32px}
@@ -389,31 +399,28 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
         <h1>Стеллажи <em>под вашу стену</em></h1>
         <p class="cap" id="cap" aria-hidden="true"></p>
       </div>
-       <p class="sub">Массив дуба, стальные трубы и латунные фитинги. Делаем в своей мастерской в Москве за 5 рабочих дней. От 15 000 ₽.</p>
+       <p class="sub"><span class="sub-d">Массив дуба, стальные трубы и латунные фитинги. Делаем в своей мастерской в Москве за 5 рабочих дней. От 15&nbsp;000&nbsp;₽.</span><span class="sub-m">Дуб, сталь, латунь. Своя мастерская в Москве. 5 рабочих дней, от 15&nbsp;000&nbsp;₽.</span></p>
     </div>
 
     <p class="mcap" id="mcap" aria-hidden="true"></p>
 
     <div class="hero-bot">
-      <a class="btn" id="hero-cta" href="#request">Отправить размеры стены →</a>
+      <div class="hero-cta">
+        <a class="btn" id="hero-cta" href="#request">Отправить размеры стены →</a>
+        <a class="tg" href="https://t.me/heroinru" target="_blank" rel="noopener">или написать в Telegram</a>
+      </div>
       <p class="promise">3D-модель и точная цена в течение рабочего дня. Бесплатно, без замера, ни к чему не обязывает.</p>
-      <a class="more" href="#models">Модели и цены ↓</a>
     </div>
-  </div>
 
-  <div class="ticker" aria-label="Цена, материалы, сроки и доставка">
-    <div class="ticker-track">
-      <ul>
-        <li><b>от 15&nbsp;000&nbsp;₽</b></li><li>Дуб и латунь</li><li>Изготовление 5 рабочих дней</li><li>Доставка по России</li><li>Монтаж в Москве и МО</li>
-        <li><b>от 15&nbsp;000&nbsp;₽</b></li><li>Дуб и латунь</li><li>Изготовление 5 рабочих дней</li><li>Доставка по России</li><li>Монтаж в Москве и МО</li>
-      </ul>
-      <ul aria-hidden="true">
-        <li><b>от 15&nbsp;000&nbsp;₽</b></li><li>Дуб и латунь</li><li>Изготовление 5 рабочих дней</li><li>Доставка по России</li><li>Монтаж в Москве и МО</li>
-        <li><b>от 15&nbsp;000&nbsp;₽</b></li><li>Дуб и латунь</li><li>Изготовление 5 рабочих дней</li><li>Доставка по России</li><li>Монтаж в Москве и МО</li>
-      </ul>
-    </div>
+<div class="wrap">
+    <ul class="facts">
+      <li>от 15&nbsp;000&nbsp;₽</li>
+      <li>5 рабочих дней</li>
+      <li>Своя мастерская в Москве</li>
+      <li>Доставка по России</li>
+      <li>Монтаж в Москве и МО от 5&nbsp;000&nbsp;₽</li>
+    </ul>
   </div>
-</section>
 
 
 
@@ -781,6 +788,7 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   /* ---------- Кнопки и выбор модели ---------- */
   const heroCta = document.getElementById("hero-cta");
   heroCta.addEventListener("click", () => goal("cta_sizes"));
+  bar.querySelector(".btn").addEventListener("click", () => goal("cta_sizes"));
   
   
   /* ---------- Листание фото в карточках ---------- */
