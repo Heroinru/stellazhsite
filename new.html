@@ -127,13 +127,28 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 
 /* Как заказать */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step{background:var(--paper);border-radius:6px;padding:36px 32px 40px}
-.step .n{display:block;font:italic 400 54px/1 var(--serif);color:var(--brass);margin-bottom:28px}
-.step p{margin:12px 0 0;color:var(--ink2)}
-.tg-line{margin:32px 0 0;color:var(--ink2)}
-.tg-line a{font-weight:600;text-underline-offset:5px}
-  .step .ph{display:block;width:calc(100% + 64px);max-width:none;margin:-36px -32px 28px;aspect-ratio:4/3;object-fit:cover;border-radius:6px 6px 0 0;background:var(--wall)}
-.step .ph.fit{object-fit:contain;background:var(--paper)}
+.step{background:var(--paper);border-radius:6px;overflow:hidden}
+.step-ph{position:relative;aspect-ratio:4/3;background:var(--wall)}
+.step-ph img{width:100%;height:100%;object-fit:cover}
+.step-n,.step-tag{position:absolute;left:16px;padding:6px 12px;border-radius:99px;background:rgba(243,239,231,.9);font-size:13px;color:var(--ink)}
+.step-n{top:16px;font-weight:600}
+.step-tag{bottom:16px;max-width:calc(100% - 32px)}
+.step-body{padding:28px 32px 32px}
+.step p{margin:12px 0 0;color:var(--ink2);font-size:16px}
+#how b{color:var(--ink);font-weight:600}
+.measure{margin-top:16px}
+.measure summary{display:inline-flex;gap:6px;cursor:pointer;list-style:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:5px}
+.measure summary::-webkit-details-marker{display:none}
+.measure summary:hover{color:var(--brass)}
+.measure summary span{display:inline-block;transition:transform .2s}
+.measure[open] summary span{transform:rotate(180deg)}
+.measure ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;color:var(--ink2)}
+.measure .tip{padding:12px 14px;border-left:2px solid var(--brass);background:rgba(164,123,67,.08)}
+.how-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 32px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.how-pay{margin:0;color:var(--ink2);font-size:15px}
+.how-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.how-tg{font-size:15px;color:var(--ink2);text-underline-offset:5px}
+.how-tg:hover{color:var(--brass)}
   
 /* Модели */
 .models{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -295,9 +310,10 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   .step{scroll-snap-align:center}
   .dlv{gap:28px}
   .faq-grid,.req-grid{gap:36px}
-  .step{padding:28px 24px 30px}
-  .step .n{font-size:44px;margin-bottom:18px}
-  .step .ph{width:calc(100% + 48px);margin:-28px -24px 20px}
+  .step-body{padding:22px 24px 26px}
+  .how-foot{flex-direction:column;align-items:stretch;text-align:center}
+  .how-cta{flex-direction:column;gap:12px}
+  .how-cta .btn{width:100%}
   .models{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--g));padding:0 var(--g) 8px;scrollbar-width:none}
   .models::-webkit-scrollbar{display:none}
   .card{scroll-snap-align:center}
@@ -545,29 +561,59 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
         <p class="eyebrow">Как заказать</p>
         <h2 class="h2">Три шага <em>до стеллажа</em></h2>
       </div>
-      <p>Замер не нужен. Достаточно рулетки и пары минут.</p>
+      <p>Замерщик не нужен — хватит рулетки и пары минут. <b>Платите, только когда увидите стеллаж в 3D и согласуете цену.</b></p>
     </div>
-   <ol class="steps">
+    <ol class="steps">
       <li class="step">
-        <img class="ph" src="/img/step-1-wall.webp" alt="Стена клиента до заказа" loading="lazy" decoding="async">
-        <span class="n" aria-hidden="true">01</span>
-        <h3>Пришлите размеры стены</h3>
-        <p>Ширину и высоту, фото по желанию. Через форму на сайте или в Telegram.</p>
+        <div class="step-ph">
+          <img src="/img/step-1-wall.webp" alt="Стена клиента до заказа, контур стеллажа отмечен малярным скотчем" loading="lazy" decoding="async">
+          <span class="step-n">Шаг 1</span>
+        </div>
+        <div class="step-body">
+          <h3>Пришлите размеры стены</h3>
+          <p>Ширину и высоту в сантиметрах. Если на стене есть розетки, выключатели или батарея, отметьте их на фото. Через форму на сайте или в Telegram.</p>
+          <details class="measure">
+            <summary>Как правильно измерить стену <span aria-hidden="true">↓</span></summary>
+            <ul>
+              <li><b>Ширина:</b> место, где будет стеллаж. Если стеллаж стоит между углом и окном, измерьте расстояние между ними.</li>
+              <li><b>Высота:</b> от пола до потолка или до высоты, где должна быть верхняя полка.</li>
+              <li><b>Помехи:</b> розетки, выключатели, батарея, плинтус, наличники. Отметьте их на фото.</li>
+              <li><b>Фото:</b> стену целиком, прямо, лучше с рулеткой в кадре.</li>
+              <li><b>Материал стены,</b> если знаете: бетон, кирпич или гипсокартон. От него зависит крепёж.</li>
+              <li class="tip"><b>Совет:</b> наклейте малярный скотч по контуру будущего стеллажа, как на фото. Так сразу видно, не будет ли он слишком большим.</li>
+            </ul>
+          </details>
+        </div>
       </li>
       <li class="step">
-        <img class="ph" src="/img/step-2-model.webp" alt="3D-модель стеллажа на этой стене" loading="lazy" decoding="async">
-        <span class="n" aria-hidden="true">02</span>
-        <h3>Получите 3D-модель и цену</h3>
-        <p>В течение дня соберём стеллаж под вашу стену и пришлём модель с точной ценой. Бесплатно.</p>
+        <div class="step-ph">
+          <img src="/img/step-2-model.webp" alt="3D-модель стеллажа на этой стене" loading="lazy" decoding="async">
+          <span class="step-n">Шаг 2</span>
+        </div>
+        <div class="step-body">
+          <h3>Получите 3D-модель и цену</h3>
+          <p>В течение рабочего дня соберём стеллаж под ваши размеры. Пришлём 3D-модель, размеры полок и точную цену с доставкой. <b>Правки бесплатно</b>, сколько потребуется. <b>Ни к чему не обязывает.</b></p>
+        </div>
       </li>
       <li class="step">
-        <img class="ph" src="/img/step-3-done.webp" alt="Готовый стеллаж на той же стене" loading="lazy" decoding="async">
-        <span class="n" aria-hidden="true">03</span>
-        <h3>Изготовим за 5 рабочих дней</h3>
-        <p>Отправим СДЭК в любой город России или привезём и смонтируем в Москве и МО.</p>
+        <div class="step-ph">
+          <img src="/img/step-3-done.webp" alt="Готовый стеллаж в кофейне «О! Пять», Москва" loading="lazy" decoding="async">
+          <span class="step-n">Шаг 3</span>
+          <span class="step-tag">Реальный заказ, Москва, кофейня «О! Пять»</span>
+        </div>
+        <div class="step-body">
+          <h3>Получите готовый стеллаж</h3>
+          <p><b>После предоплаты 100%</b> изготовим за 5 рабочих дней. Отправим СДЭК в любой город или привезём и повесим в Москве и МО — монтаж от 5&nbsp;000&nbsp;₽.</p>
+        </div>
       </li>
     </ol>
-    <p class="tg-line">Удобнее переписываться? <a href="https://t.me/heroinru" target="_blank" rel="noopener">Напишите в Telegram ↗</a></p>
+    <div class="how-foot">
+      <p class="how-pay">Оплата наличными, банковской картой онлайн или по счёту ИП.</p>
+      <div class="how-cta">
+        <a class="btn" id="how-cta" href="#request">Отправить размеры стены →</a>
+        <a class="how-tg" href="https://t.me/heroinru" target="_blank" rel="noopener">или написать в Telegram</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -829,6 +875,7 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   const heroCta = document.getElementById("hero-cta");
   heroCta.addEventListener("click", () => goal("cta_sizes"));
   document.querySelector("#mbar .btn").addEventListener("click", () => goal("cta_sizes"));
+  document.getElementById("how-cta").addEventListener("click", () => goal("cta_sizes"));
   
   
   /* ---------- Листание фото в карточках ---------- */
