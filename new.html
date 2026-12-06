@@ -133,6 +133,11 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 .step-n,.step-tag{position:absolute;left:16px;padding:6px 12px;border-radius:99px;background:rgba(243,239,231,.9);font-size:13px;color:var(--ink)}
 .step-n{top:16px;font-weight:600}
 .step-tag{bottom:16px;max-width:calc(100% - 32px)}
+.step-link{display:block;overflow:hidden;text-decoration:none;color:inherit}
+.step-link img{transition:transform .4s ease}
+.step-link:hover img{transform:scale(1.04)}
+.step-open{position:absolute;left:16px;bottom:16px;padding:8px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;box-shadow:0 4px 14px rgba(28,26,23,.25);transition:background .2s}
+.step-link:hover .step-open{background:var(--brass)}
 .step-body{padding:28px 32px 32px}
 .step p{margin:12px 0 0;color:var(--ink2);font-size:16px}
 #how b{color:var(--ink);font-weight:600}
@@ -173,7 +178,7 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 .card .pick:hover{color:var(--brass)}
   .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 .card .price{margin:0;font:400 20px/1.15 var(--serif);color:var(--ink);white-space:nowrap}
-.card .desc{margin:0;font-size:15px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .desc{margin:0;font-size:15px;color:var(--ink2)}
 .card .spec{margin:2px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .models-foot{margin-top:40px;display:grid;gap:18px}
 .models-mat{margin:0;font-size:14px;color:var(--ink2);max-width:64em}
@@ -311,6 +316,8 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   .dlv{gap:28px}
   .faq-grid,.req-grid{gap:36px}
   .step-body{padding:22px 24px 26px}
+  .step-tag{left:10px;bottom:10px;padding:4px 10px;font-size:11px;max-width:calc(100% - 20px)}
+  .step-open{left:10px;bottom:10px;padding:6px 12px;font-size:12px}
   .how-foot{flex-direction:column;align-items:stretch;text-align:center}
   .how-cta{flex-direction:column;gap:12px}
   .how-cta .btn{width:100%}
@@ -586,10 +593,11 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
         </div>
       </li>
       <li class="step">
-        <div class="step-ph">
-          <img src="/img/step-2-model.webp" alt="3D-модель стеллажа на этой стене" loading="lazy" decoding="async">
+       <a class="step-ph step-link" href="http://185.125.58.57/p/s7agbd" target="_blank" rel="noopener">
+          <img src="/img/step-2-model.webp" alt="3D-модель стеллажа — открыть в конструкторе" loading="lazy" decoding="async">
           <span class="step-n">Шаг 2</span>
-        </div>
+          <span class="step-open">Покрутить модель в 3D ↗</span>
+        </a>
         <div class="step-body">
           <h3>Получите 3D-модель и цену</h3>
           <p>В течение рабочего дня соберём стеллаж под ваши размеры. Пришлём 3D-модель, размеры полок и точную цену с доставкой. <b>Правки бесплатно</b>, сколько потребуется. <b>Ни к чему не обязывает.</b></p>
@@ -599,7 +607,7 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
         <div class="step-ph">
           <img src="/img/step-3-done.webp" alt="Готовый стеллаж в кофейне «О! Пять», Москва" loading="lazy" decoding="async">
           <span class="step-n">Шаг 3</span>
-          <span class="step-tag">Реальный заказ, Москва, кофейня «О! Пять»</span>
+         <span class="step-tag">Реальный заказ · кофейня «О! Пять»</span>
         </div>
         <div class="step-body">
           <h3>Получите готовый стеллаж</h3>
