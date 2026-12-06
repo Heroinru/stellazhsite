@@ -343,6 +343,73 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+  /* ===== О МАСТЕРСКОЙ ===== */
+.about-ph{position:relative;overflow:hidden;border-radius:6px;background:var(--paper)}
+.about-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-main{aspect-ratio:4/5}
+
+.about-text h3{font-size:clamp(26px,2.4vw,34px);line-height:1.15;margin-bottom:22px}
+.about-text p{margin:0 0 16px;color:var(--ink2);font-size:17px;max-width:34em}
+.about-text p b{color:var(--ink);font-weight:600}
+
+.about-facts{list-style:none;margin:32px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-facts li{padding:22px 0;font-size:14px;line-height:1.35;color:var(--mute)}
+.about-facts li+li{padding-left:22px;border-left:1px solid var(--line)}
+.about-facts b{display:block;margin-bottom:8px;font:400 40px/1 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+
+.about-sign{display:flex;align-items:center;gap:14px}
+.about-sign img,.about-sign .ava{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.about-sign .ava{display:grid;place-items:center;background:var(--brass);color:#fff;font:400 22px/1 var(--serif)}
+.about-sign b{display:block;font-weight:600;line-height:1.3}
+.about-sign span{font-size:14px;color:var(--mute)}
+
+.about-gallery{list-style:none;margin:80px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.about-shot figure{margin:0}
+.about-shot .about-ph{aspect-ratio:4/3}
+.about-shot figcaption{display:flex;gap:14px;padding-top:18px}
+.about-shot .n{font:italic 400 20px/1.2 var(--serif);color:var(--brass)}
+.about-shot figcaption b{display:block;font:400 22px/1.2 var(--serif)}
+.about-shot figcaption span:last-child{display:block;margin-top:6px;color:var(--ink2);font-size:15px}
+
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .about-main{aspect-ratio:4/3}
+  .about-text p{font-size:16px}
+  .about-facts b{font-size:32px}
+  .about-facts li+li{padding-left:14px}
+  .about-gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:48px calc(-1 * var(--g)) 0;padding:0 var(--g) 8px;scrollbar-width:none}
+  .about-gallery::-webkit-scrollbar{display:none}
+  .about-shot{scroll-snap-align:center}
+  .about-shot .about-ph{aspect-ratio:4/5}
+}
+
+
+/* ===== СВОЙ ПРОЕКТ (конструктор) ===== */
+.ctor{padding-top:0}
+.ctor-box{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;background:var(--paper);border-radius:6px;padding:56px}
+.ctor-box p{margin:20px 0 0;color:var(--ink2);font-size:17px;max-width:30em}
+.ctor-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.ctor-list li{display:flex;gap:12px;color:var(--ink2)}
+.ctor-list li::before{content:"";flex:none;width:7px;height:7px;margin-top:.6em;border-radius:50%;background:var(--brass)}
+.ctor-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
+.ctor-actions a:not(.btn){font-size:15px;text-underline-offset:5px}
+.ctor-actions a:not(.btn):hover{color:var(--brass)}
+.ctor-prev{position:relative;display:block;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--wall);text-decoration:none}
+.ctor-prev img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ctor-prev:hover img{transform:scale(1.03)}
+.ctor-prev .lbl{position:absolute;left:16px;bottom:14px;padding:6px 12px;border-radius:99px;background:rgba(243,239,231,.92);font-size:13px}
+
+@media (max-width:900px){
+  .ctor-box{grid-template-columns:1fr;gap:28px;padding:28px 22px}
+  .ctor-box p{font-size:16px}
+  .ctor-prev{order:-1}
+  .ctor-actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ctor-prev img{transition:none}
+}
 </style>
 </head>
 
@@ -561,6 +628,32 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
       <p class="models-out">Не нашли подходящую? Угол, ниша, вокруг окна — пришлите размеры и фото стены, предложим свою конфигурацию или соберите свой стеллаж в <a class="models-link" href="http://185.125.58.57/constructor.html" target="_blank" rel="noopener">конструкторе</a>. <a href="#request">Отправить размеры →</a></p>
     </div>
   </div>
+</section
+
+  <!-- ===== СВОЙ ПРОЕКТ: ставить сразу после блока «Модели» ===== -->
+<section class="sec ctor" id="constructor">
+  <div class="wrap">
+    <div class="ctor-box">
+      <div>
+        <p class="eyebrow">Свой проект</p>
+        <h2 class="h2">Шесть моделей — <em>только начало</em></h2>
+        <p>В 3D-конструкторе можно собрать стеллаж любой формы. Он работает по нашим производственным стандартам, поэтому всё, что вы соберёте, мы сможем изготовить.</p>
+        <ul class="ctor-list">
+          <li>Задайте ширину и высоту под свою стену</li>
+          <li>Добавьте полки и секции, где нужно</li>
+          <li>Оставьте место под телевизор, окно или батарею</li>
+        </ul>
+        <div class="ctor-actions">
+          <a class="btn" href="/constructor.html" data-goal="ctor_open">Открыть конструктор →</a>
+          <a href="#request">Не хотите собирать сами? Пришлите размеры</a>
+        </div>
+      </div>
+      <a class="ctor-prev" href="/constructor.html" aria-label="Открыть 3D-конструктор стеллажей" data-goal="ctor_open">
+        <img src="/img/constructor-preview.webp" alt="3D-конструктор стеллажей из дуба и труб: модель стеллажа с размерами" width="1600" height="1000" loading="lazy" decoding="async">
+        <span class="lbl">3D-конструктор онлайн</span>
+      </a>
+    </div>
+  </div>
 </section>
 
   <section class="sec" id="how" style="padding-top:0">
@@ -650,6 +743,68 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
     </div>
   </div>
 </section>
+
+  <!-- ===== О МАСТЕРСКОЙ: ставить на место блока «Растёт вместе с вами», после «Материалов» ===== -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Мастерская</p>
+        <h2 class="h2">Делаем сами, <em>в Москве</em></h2>
+      </div>
+      <p>Мы столярная мастерская. Эти стеллажи сначала делали для своих клиентов. Их заказывали чаще всего, поэтому мы сделали для них отдельный сайт.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-ph about-main">
+        <img src="/img/about-main.webp" alt="Столярная мастерская Stella в Москве: дубовые полки для стеллажа на верстаке" width="1200" height="1500" loading="lazy" decoding="async">
+      </div>
+
+      <div class="about-text">
+        <h3>Каждый стеллаж проходит через наши руки</h3>
+        <p>Раскраиваем <b>цельноламельный мебельный щит из дуба</b> под размеры вашей стены. Полки толщиной 2 см шлифуем и покрываем маслом: прозрачным (матовым, шелковисто-матовым или глянцевым) или в цвете венге.</p>
+        <p>Трубы покрываем порошковой краской, фитинги ставим латунные. <!-- проверьте, что это правда: -->Перед упаковкой проверяем каждую полку и соединение. Без посредников и перекупщиков: вы общаетесь напрямую с теми, кто делает стеллаж.</p>
+
+        <ul class="about-facts">
+          <li><b>[__]</b>лет работает мастерская</li>
+          <li><b>5</b>рабочих дней на изготовление</li>
+          <li><b>2 см</b>толщина полок из дуба</li>
+        </ul>
+
+        <div class="about-sign">
+          <!-- Когда будет фото: <img src="/img/master.webp" alt="[Имя Фамилия], основатель мастерской Stella" width="104" height="104"> -->
+          <span class="ava" aria-hidden="true">[И]</span>
+          <div>
+            <b>[Имя Фамилия]</b>
+            <span>основатель и столяр</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="about-gallery">
+      <li class="about-shot">
+        <figure>
+          <div class="about-ph"><img src="/img/about-1.webp" alt="Распил дубового мебельного щита под размеры стеллажа" width="1200" height="900" loading="lazy" decoding="async"></div>
+          <figcaption><span class="n">01</span><span><b>Распил</b><span>Раскраиваем дубовый щит точно под размеры вашей стены.</span></span></figcaption>
+        </figure>
+      </li>
+      <li class="about-shot">
+        <figure>
+          <div class="about-ph"><img src="/img/about-2.webp" alt="Шлифовка дубовой полки и покрытие маслом в мастерской" width="1200" height="900" loading="lazy" decoding="async"></div>
+          <figcaption><span class="n">02</span><span><b>Шлифовка и масло</b><span>Шлифуем каждую полку и покрываем маслом в выбранном цвете и блеске.</span></span></figcaption>
+        </figure>
+      </li>
+      <li class="about-shot">
+        <figure>
+          <div class="about-ph"><img src="/img/about-3.webp" alt="Сборка стеллажа из дуба на чёрных трубах с латунными фитингами" width="1200" height="900" loading="lazy" decoding="async"></div>
+          <figcaption><span class="n">03</span><span><b>Сборка</b><span>Собираем на трубах с латунными фитингами и проверяем перед отправкой.</span></span></figcaption>
+        </figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
 
 <section class="sec" id="interiors" style="padding-top:0">
   <div class="wrap">
