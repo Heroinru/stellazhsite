@@ -75,8 +75,7 @@ h1,.cap{margin:0;font:400 clamp(36px,3.9vw,76px)/1.03 var(--serif);letter-spacin
 h1{transition:opacity .6s ease}
 h1 em{display:block;color:var(--brass);font-style:italic}
 .cap{opacity:0;transition:opacity .3s ease}
-.playing h1{opacity:0}
-.playing .cap{opacity:1}
+.cap{display:none}
 .cap.swap,.mcap.swap{opacity:0}
 .sub{margin:22px 0 0;max-width:24em;font-size:clamp(16px,1.25vw,19px);color:var(--ink2)}
 .promise{margin:14px 0 0;max-width:30em;font-size:13px;color:var(--mute)}
@@ -375,7 +374,7 @@ h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.02em}
 
 @media (max-width:900px){
   .about-grid{grid-template-columns:1fr;gap:32px}
-  .about-main{aspect-ratio:4/3}
+    .about-main{aspect-ratio:4/5}
   .about-text p{font-size:16px}
   .about-facts b{font-size:32px}
   .about-facts li+li{padding-left:14px}
