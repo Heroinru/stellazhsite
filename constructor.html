@@ -1109,7 +1109,7 @@ const Calc = (() => {
     for (const x of freed) if (rejoin(S, x, y, before, oldBreaks)) cut = true;
     normalize(S);
     if (!S.boards.length)
-      return { msg: "Все полки удалены. Нажмите ««Сбросить всё»" };
+      return { msg: "Все полки удалены. Нажмите «Сбросить всё»" };
     if (cut)
       return { msg: "Труба получилась бы нестандартной — разрезана, у каждой части своё крепление к стене" };
     return { msg: "" };
