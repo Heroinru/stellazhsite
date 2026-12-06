@@ -340,6 +340,7 @@
 <div id="settings" class="panel">
   <div class="panel-head">
     <h2>Настройки стеллажа</h2>
+    <a href="/new.html" target="_blank" rel="noopener" style="margin-left:auto;font-size:13px;color:#9a713e;text-decoration:none;white-space:nowrap">На сайт ↗</a>
     <button class="sheet-close" type="button" data-close aria-label="Закрыть">✕</button>
   </div>
 
@@ -358,7 +359,7 @@
     <label style="display:none"><input type="radio" name="depth" value="600"><span>600</span></label>
   </div>
 
-  <label for="first">Длина первого пролёта, мм</label>
+  <div hidden><label for="first">Длина первого пролёта, мм</label>
   <div class="stepper">
     <button type="button" data-for="first" data-step="-10" aria-label="Уменьшить">−</button>
     <input id="first" type="number" min="200" max="1500" step="10" value="500" inputmode="numeric">
@@ -372,7 +373,7 @@
     <button type="button" data-for="length" data-step="50" aria-label="Увеличить">+</button>
   </div>
 
-  <label for="overhang">Свес щита за крайнюю опору, мм</label>
+  </div><label for="overhang">Свес щита за крайнюю опору, мм</label>
   <div class="stepper">
     <button type="button" data-for="overhang" data-step="-10" aria-label="Уменьшить">−</button>
     <input id="overhang" type="number" min="100" max="500" step="10" value="200" inputmode="numeric">
@@ -410,11 +411,7 @@
       <label><input type="radio" name="pipecolor" value="white"><span><i class="sw" style="background:#ece9e3"></i>Белые</span></label>
     </div>
 
-    <div class="field-title spaced">Фитинги</div>
-    <div class="seg seg-sm" role="radiogroup" aria-label="Фитинги">
-      <label><input type="radio" name="fit" value="brass" checked><span><i class="sw" style="background:#d1a65a"></i>Латунь</span></label>
-      <label><input type="radio" name="fit" value="black"><span><i class="sw" style="background:#232527"></i>Чёрные</span></label>
-    </div>
+    
 
     <label class="check"><input type="checkbox" id="decor" checked><span>Интерьер и декор на полках</span></label>
   </div>
@@ -455,15 +452,14 @@
   <details class="help">
     <summary>Как пользоваться</summary>
     <ul class="muted">
-      <li>Зелёный «+»: нажмите — добавится секция; потяните — щит удлиняется. При свесе больше 500 мм появляется опора. Если дотянуть щит до соседней полки на том же уровне, он соединяется с ней и крепится к её опоре.</li>
-      <li>Шаг полок равен длине трубы: 200 + 300 встают вместо одной 500. Если щит упёрся в трубу, подсказка покажет, на какой высоте нужна промежуточная полка, и предложит её добавить.</li>
-      <li>Синий «+»: нажмите — полка сверху или снизу на выбранной длине трубы; потяните вверх или вниз — выбор трубы 150–500 мм, верните к плюсу — отмена. Если на этой высоте уже есть полка, новая соединится с ней.</li>
-      <li>Красный «−» — удалить пролёт. Если труба между соседними полками получилась бы нестандартной, она разрезается, и у каждой части своё крепление к стене.</li>
-      <li>Оранжевый «⇔» — сдвинуть опору, «×» — удалить опору.</li>
-      <li>Жёлтая «✂» — разрезать трубу, фиолетовая «↔» — соединить.</li>
-      <li>«▭» — разметка на стене: проведите по стене. Синие точки — размер, «✥» — сдвиг, «×» — удалить.</li>
-      <li>Отделка: степень блеска масла, цвет дерева, цвет труб и фитингов — всё сразу видно в 3D.</li>
-      <li>Один палец — вращение, два — масштаб и сдвиг. «⤢» — показать весь стеллаж, «◉» — скрыть размеры и кнопки, чтобы полюбоваться.</li>
+      <li><b>Зелёный «+»</b> — нажмите, и добавится секция 500 мм; потяните, и щит удлинится. Если свес больше 500 мм, появляется опора. Если дотянуть щит до соседней полки на той же высоте, они соединятся.</li>
+      <li><b>Синий «+»</b> — нажмите, и появится полка сверху или снизу на расстоянии выбранной длины трубы. Потяните вверх или вниз, чтобы выбрать трубу 150–500 мм; верните палец к плюсу, чтобы отменить.</li>
+      <li>Расстояние между полками равно длине трубы. Если щит упёрся в трубу, подсказка предложит добавить промежуточную полку.</li>
+      <li><b>Красный «−»</b> — удалить пролёт. <b>Оранжевый «⇔»</b> — сдвинуть опору, <b>«×»</b> — удалить её.</li>
+      <li><b>Жёлтая «✂»</b> — разрезать длинную трубу между полками (у каждой части будет своё крепление к стене), <b>фиолетовая «↔»</b> — соединить обратно.</li>
+      <li><b>«▭»</b> — отметить на стене телевизор или другой предмет: проведите пальцем по стене или выберите шаблон в настройках.</li>
+      <li><b>Управление видом.</b> Один палец вращает, два меняют масштаб и сдвигают. Мышью: колесо — масштаб, правая кнопка — сдвиг. «⤢» показывает весь стеллаж, глаз скрывает размеры и кнопки.</li>
+      <li><b>«Сохранить и получить ссылку»</b> — проект сохранится, и им можно поделиться. <b>«Перезвоните мне»</b> — мы свяжемся с вами.</li>
     </ul>
   </details>
 </div>
@@ -512,7 +508,7 @@
   </div>
 </div>
 
-<button id="toggle" class="fab" type="button" title="Скрыть размеры и управление" aria-label="Скрыть размеры и управление">◉</button>
+<button id="toggle" class="fab" type="button" title="Скрыть размеры и управление" aria-label="Скрыть размеры и управление"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
 <button id="fit" class="fab" type="button" title="Показать весь стеллаж" aria-label="Показать весь стеллаж">⤢</button>
 <button id="mark" class="fab" type="button" title="Разметка на стене" aria-label="Разметка на стене">▭</button>
 
@@ -1113,7 +1109,7 @@ const Calc = (() => {
     for (const x of freed) if (rejoin(S, x, y, before, oldBreaks)) cut = true;
     normalize(S);
     if (!S.boards.length)
-      return { msg: "Все полки удалены. Нажмите «Сбросить всё» или измените длину первого пролёта" };
+      return { msg: "Все полки удалены. Нажмите ««Сбросить всё»" };
     if (cut)
       return { msg: "Труба получилась бы нестандартной — разрезана, у каждой части своё крепление к стене" };
     return { msg: "" };
@@ -1200,7 +1196,7 @@ const Calc = (() => {
     const fw = S.fit === "black" ? "чёрный" : "латунь";
     const pw = S.pipeColor === "white" ? "белая" : "чёрная матовая";
     const rows = [];
-    if (parts.flange) rows.push({ name: "Фланец настенный — чугун, чёрный", qty: parts.flange });
+    if (parts.flange) rows.push({ name: S.pipeColor === "white" ? "Фланец настенный — чугун, покрасить в белый" : "Фланец настенный — чугун, чёрный", qty: parts.flange });
     for (const len of [...pipes.keys()].sort((a, c) => a - c))
       rows.push({ name: `Труба ${fmtNum(len)} мм — ${pw}`, qty: pipes.get(len), custom: !STD_PIPES.includes(len) });
     if (parts.elbowTurn) rows.push({ name: `Уголок поворотный — ${fw}`, qty: parts.elbowTurn });
@@ -1268,6 +1264,9 @@ const Calc = (() => {
     add("Материалы", `Труба ½″ (отход ×${fmtDec(waste)})`, pipeM * waste, "м", n(P.pipePerMeter));
     if (S.pipeColor === "white")
       add("Материалы", "Доплата за белые трубы", pipeM, "м", n(Col.whitePipePerMeter));
+
+    if (S.pipeColor === "white" && parts.flange)
+      add("Материалы", "Покраска фланцев в белый", parts.flange, "шт", n(Col.whiteFlange));
 
     const FN = { flange: "Фланец настенный", elbowTurn: "Уголок поворотный", elbowSup: "Уголок опорный",
                  nut: "Контргайка", coupling: "Муфта", tee: "Тройник" };
@@ -1926,6 +1925,15 @@ const Calc = (() => {
     } else {
             pipeMat.color.copy(col("#161616")); pipeMat.metalness = 0; pipeMat.roughness = .78;
     }
+    // Фланец красится вместе с трубами
+    const whiteFl = S.pipeColor === "white";
+    ironMat.color.copy(col(whiteFl ? "#ebe8e2" : "#161616"));
+    ironMat.metalness = whiteFl ? .05 : 0;
+    ironMat.roughness = whiteFl ? .45 : .78;
+    flangeFaceMat.map = whiteFl ? null : FLFACE.map;
+    flangeFaceMat.color.copy(whiteFl ? col("#ebe8e2") : new THREE.Color(0xffffff));
+    flangeFaceMat.roughness = whiteFl ? .45 : .78;
+    flangeFaceMat.needsUpdate = true;
     if (S.fit === "black") {
       fitMat.color.copy(col("#202224")); fitMat.metalness = .55; fitMat.roughness = .5;
       fitRimMat.color.copy(col("#26282a")); fitRimMat.metalness = .6; fitRimMat.roughness = .38;
@@ -4204,7 +4212,9 @@ function floorFoot(x, y) {
   function setUiVisible(v) {
     uiVisible = v;
     document.body.classList.toggle("ui-hidden", !uiVisible);
-    $("toggle").textContent = uiVisible ? "◉" : "○";
+    $("toggle").innerHTML = uiVisible
+      ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+      : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>';
     $("toggle").title = uiVisible ? "Скрыть размеры и управление" : "Показать размеры и управление";
     if (!uiVisible) { closeSheets(); if (markMode) setMarkMode(false); }
     requestRender();
@@ -4279,7 +4289,7 @@ function floorFoot(x, y) {
   });
   $("reset").addEventListener("click", () => {
     syncFromForm();
-    C.createInitial(S, readNum("first", 500, MM.minSpan, MM.maxSpan));
+    C.createInitial(S, 500);
     rebuild();
     fitCamera();
   });
